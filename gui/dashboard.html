@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forensic Monitor</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6fa;color:#19354d;font:15px/1.55 "Segoe UI",Arial,sans-serif}
+main,header>div{width:min(1280px,94%);margin:auto}header{background:#102c42;color:#fff;padding:24px 0 30px}
+nav,.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between}nav{margin-bottom:14px}
+a,button,select{border:1px solid #c9d8e3;color:#18384f;background:white;padding:8px 13px;border-radius:8px;font:inherit;cursor:pointer;text-decoration:none;max-width:100%}
+nav a{color:#def6fa;border-color:#446074;background:transparent}nav a.active,nav a:hover{background:#def7f3;color:#074d4c}
+button:hover,button:focus,select:focus{border-color:#00897c}button:disabled{opacity:.4;cursor:default}
+h1,h2,h3,p{margin:0 0 10px}h1{font-size:clamp(26px,3vw,36px);letter-spacing:-1px}h2{font-size:21px}h3{font-size:16px}
+#scope{color:#b1d7e4;overflow-wrap:anywhere}#state{color:#92ebd5;font-size:14px}main{padding:22px 0 60px}
+article,section{background:white;border:1px solid #d7e3ec;border-radius:14px;padding:20px;margin-bottom:18px;min-width:0}
+.tiles,.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.split{grid-template-columns:1fr 1fr}.tiles article strong{display:block;font-size:29px;color:#076f69}
+.muted,p,small{color:#506c7e}small{font-size:13px}strong{font-weight:650}
+.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+td,th{text-align:right;border-bottom:1px solid #dae6ed;padding:10px}th{font-weight:600;background:#f0f6fa}td:first-child,th:first-child{text-align:left}
+.matrix{border:1px solid #dee7ed;border-radius:10px;padding:13px;min-width:0;overflow:auto}.matrix table{font-size:13px}.matrix td,.matrix th{padding:7px}
+.good{background:#ddf4ef}.bad{background:#ffecdc}.bars{display:flex;align-items:end;gap:4px;height:128px;margin:14px 0 6px}
+.bars div{min-width:2px;flex:1;background:#11877e;border-radius:4px 4px 0 0}.bars div:hover{background:#db8a46}
+.bar{height:8px;background:#10887d;border-radius:5px;margin:3px 0 9px}
+.notice{background:#edf6fd;padding:12px;border-radius:9px;margin:10px 0;overflow-wrap:anywhere}
+#timeline{max-height:480px;overflow:auto;margin:12px 0}#timeline button{display:block;width:100%;text-align:left;overflow-wrap:anywhere;border:0;border-left:4px solid transparent;margin:4px 0;background:#f5f8fb}
+#timeline button.active{background:#ddf6ef;border-left-color:#008274}time{color:#00675f;font:600 13px Consolas,monospace}
+svg{width:100%;height:auto;max-height:410px}g{cursor:pointer}circle{fill:#225474;stroke:white;stroke-width:3}g.on circle,g:focus circle,g:hover circle{fill:#008678;stroke:#8ce6d2;stroke-width:5}
+line{stroke:#bfceda;stroke-width:2}line.on{stroke:#008178;stroke-width:4}text{font:600 13px "Segoe UI";pointer-events:none;fill:white}
+#detail{white-space:pre-line;max-height:230px;overflow:auto}#links{max-height:205px;overflow:auto}
+#links button{text-align:left;display:block;width:100%;font-size:13px;margin:4px 0;overflow-wrap:anywhere}
+[hidden]{display:none!important}@media(max-width:880px){.split{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}section,article{padding:14px}}
+</style>
+<header><div><nav><div><a href="study">Incident study</a> <a href="experiments">Experiments</a></div><span id="state">Connecting…</span></nav>
+<h1 id="title"></h1><div id="scope"></div></div></header>
+<main><div id="content" hidden>
+<div class="tiles" id="stats"></div>
+<section class="row"><div><strong id="range"></strong><div class="muted">Follows the current selection in Forensic Monitor</div></div><button id="export">Download comparison CSV</button></section>
+<div id="review">
+<section><div class="row"><h2>Evidence explorer</h2><select aria-label="Filter by incident" id="incident"></select></div>
+<p>Choose an event or an entity to see its supporting records. Graph and timeline follow the current page.</p></section>
+<div class="split"><article><h2 id="graphTitle">Evidence graph</h2><p id="graphHelp"></p><div id="graph"></div><div class="notice" id="detail"></div><div id="links"></div></article>
+<article><h2>Timeline · UTC</h2><div id="timeline"></div><div class="row"><button id="prev">← Earlier</button><small id="position"></small><button id="next">Later →</button></div></article></div>
+</div>
+<div id="analysis"></div>
+<div class="split"><article><h2>Event volume · UTC</h2><div id="volume"></div></article><article><h2>Frequent activities</h2><div id="activities"></div></article></div>
+<section><h2>Import measurements</h2><div id="imports"></div><p>CPU is relative to one core. RSS is application memory at completion.</p></section>
+</div><p id="message">Reading the selected case…</p></main>
+<script>
+const $=id=>document.getElementById(id),study=location.pathname.endsWith('/study');
+const esc=x=>String(x??'—').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const num=x=>typeof x==='number'?x.toLocaleString('en-US',{maximumFractionDigits:3}):'—';
+const pct=x=>x==null?'N/A':(100*x).toFixed(2)+'%';
+const words=x=>String(x??'').replaceAll('_',' ');
+document.title=$('title').textContent=study?'Incident reconstruction':'System log alert detection';
+document.querySelectorAll('nav a')[study?0:1].className='active';
+let revision='',data,offset=0,serial=0,exportRows=[];
+async function read(url){let res=await fetch(url,{cache:'no-store'});if(!res.ok)throw Error('Cannot load selection');return res.json()}
+function table(rows,fields){
+ if(!rows.length)return '<p>No measurements for this selection.</p>';
+ return '<div class="scroll"><table><tr>'+Object.values(fields).map(h=>'<th>'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+Object.keys(fields).map(k=>'<td>'+esc(['accuracy','precision','recall','F1'].includes(k)?pct(r[k]):typeof r[k]==='number'?num(r[k]):r[k])+'</td>').join('')+'</tr>').join('')+'</table></div>';
+}
+function bars(rows){let max=Math.max(1,...rows.map(x=>x[1]));return rows.map(([k,v])=>'<div class="row"><small>'+esc(k)+'</small><strong>'+num(v)+'</strong></div><div class="bar" style="width:'+v*100/max+'%"></div>').join('')}
+function block(title,rows,note){
+ exportRows.push(...rows.map(r=>({...r,section:title})));
+ let fields={method:'Method',predicted:'Flagged',labeled:'Labeled',TP:'TP',FP:'FP',TN:'TN',FN:'FN',accuracy:'Accuracy',precision:'Precision',recall:'Recall',F1:'F1'};
+ if(rows.some(r=>r.wall_ms!=null))Object.assign(fields,{wall_ms:'Wall ms',cpu_ms:'Thread CPU ms',rss:'RSS MiB'});
+ let scores=rows.map(r=>r.labeled?r:{method:r.method,predicted:r.predicted,labeled:0,wall_ms:r.wall_ms,cpu_ms:r.cpu_ms,rss:r.rss});
+ let html='<section><h2>'+title+'</h2><p>'+note+'</p>'+table(scores,fields);
+ if(rows.some(r=>r.labeled)){
+ html+='<h3>Confusion matrices</h3><div class="tiles">'+rows.filter(r=>r.labeled).map(r=>'<div class="matrix"><h3>'+esc(r.method)+'</h3><table><tr><th>Actual ↓</th><th>Pred −</th><th>Pred +</th></tr><tr><th>Negative</th><td class="good">TN '+r.TN+'</td><td class="bad">FP '+r.FP+'</td></tr><tr><th>Positive</th><td class="bad">FN '+r.FN+'</td><td class="good">TP '+r.TP+'</td></tr></table></div>').join('')+'</div>';
+ }else html+='<div class="notice">No usable reference labels. Accuracy and confusion matrices are unavailable. Use Score independent labels in Evaluation.</div>';
+ if(rows.some(r=>r.wall_ms!=null))html+='<div class="split"><div><h3>Prediction time · ms</h3>'+bars(rows.map(r=>[r.method,r.wall_ms]))+'</div><div><h3>Predicted positives</h3>'+bars(rows.map(r=>[r.method,r.predicted]))+'</div></div>';
+ return html+'</section>';
+}
+function render(d){
+ data=d;offset=0;exportRows=[];
+ $('scope').textContent=d.name;
+ $('stats').innerHTML=[['Events',d.total],['Evidence files',d.files],['Findings',d.findings],['Relationships',d.links],['Incidents',d.incidents.length]].map(([k,v])=>'<article>'+k+'<strong>'+num(v)+'</strong></article>').join('');
+ $('range').textContent=d.total?d.first+' — '+d.last+' UTC':'No events in this selection';
+ let explanation=d.is_log?'System messages use severity and failure terms, then shared host and component with or without a five-minute window.':'Graph methods extend record findings one hop through shared entities. Temporal expansion requires events within five minutes.';
+ const labelNote=d.manual?'Scored from the selected label file.':d.labels?'Reference labels read from imported records. Verify their provenance before reporting accuracy.':'Counts cover this selection.';
+ let direct=block('Suspicious activity detection',d.direct,'Direct findings cite events. Incident coverage includes linked records. '+labelNote);
+ let comparison=block('Method comparison',d.methods,explanation+' '+(d.is_log?'System alert labels differ from attack labels.':labelNote));
+ let pairs=d.pairs.length?block('Process relationship accuracy',d.pairs,'Same candidate pairs for all matchers. Nonzero process GUIDs on the same host supply the withheld reference. Only process identity is scored.'):'<section><h2>Process relationship accuracy</h2><p>'+(d.pair_count>d.limit?'Too many pairs for interactive comparison. Choose a smaller file.':'No eligible process start and activity pairs with host, PID and process GUID.')+'</p></section>';
+ if(d.manual_pairs)pairs+=block('Reviewed event pairs',[{method:'Case graph',...d.manual_pairs}],'Only independently supplied candidate pairs are scored.');
+ $('analysis').innerHTML=(study?direct+pairs+comparison:comparison+direct+pairs)+'<p>Times measure a single prediction pass after data preparation. RSS includes the running desktop application. N/A means no denominator or no labels.</p>';
+ $('volume').innerHTML=d.total?'<div class="bars">'+d.series.map((n,i)=>'<div title="'+esc(new Date(Date.parse(d.first.replace(' ','T')+'Z')+i*d.width*1000).toISOString())+' · '+n+' events" style="height:'+100*n/Math.max(...d.series)+'%"></div>').join('')+'</div><small>'+num(d.width)+' seconds per interval</small>':'No recorded events.';
+ $('activities').innerHTML=bars(d.activity.map(([a,n])=>[words(a),n]));
+ $('imports').innerHTML=table(d.imports,{file:'File',read:'Read',stored:'Stored',seconds:'Seconds',cpu_percent:'CPU %',rss_mib:'RSS MiB',cross_matches:'Cross-file matches'});
+ $('incident').replaceChildren(new Option('All events · '+num(d.total),-1));
+ d.incidents.forEach((x,i)=>$('incident').add(new Option(x.id+' · '+x.events+' events · '+x.status,i)));
+ if(study&&d.incidents.length)$('incident').value=String(Math.max(0,d.incidents.findIndex(x=>x.status==='Requires Investigation')));
+ if(!study)$('analysis').after($('review'));
+ $('content').hidden=false;$('message').hidden=true;loadPage();
+}
+async function loadPage(){
+ const ticket=++serial,idx=Number($('incident').value);
+ const total=idx<0?data.total:data.incidents[idx].events;
+ $('graph').textContent='Loading…';$('timeline').replaceChildren();$('links').replaceChildren();$('detail').textContent='';
+ try{
+ const p=await read('page?incident='+idx+'&page='+offset);
+ if(ticket!==serial||p.version!==revision)return;
+ $('prev').disabled=offset===0;$('next').disabled=(offset+1)*p.size>=total;
+ $('position').textContent=total?(offset*p.size+1)+'–'+(offset*p.size+p.rows.length)+' of '+num(total):'No events';
+ $('graphTitle').textContent=p.observed_only?'Recorded activity':'Evidence graph';
+ $('graphHelp').textContent=p.observed_only?'No correlated links on this page. Lines connect fields from the same event only.':'Choose a node to highlight its events and inspect link reasons.';
+ let names=[...new Set(p.edges.flatMap(e=>[e.source,e.target]))].slice(0,18);
+ let coords=names.map((_,i)=>[245+177*Math.cos(i*2*Math.PI/names.length),185+150*Math.sin(i*2*Math.PI/names.length)]);
+ let shown=p.edges.filter(e=>names.includes(e.source)&&names.includes(e.target)).slice(0,100);
+ $('graph').innerHTML=names.length?'<small>'+names.length+' entities · '+shown.length+' of '+p.edges.length+' observations · select a node</small><svg viewBox="0 0 490 370">'+shown.map(e=>{
+ const [x,y]=coords[names.indexOf(e.source)],[a,b]=coords[names.indexOf(e.target)];
+ return '<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'"><title>'+esc(e.kind)+'</title></line>'}).join('')+names.map((n,i)=>'<g role="button" tabindex="0" transform="translate('+coords[i].join(' ')+')"><title>'+esc(n)+'</title><circle r="21"/><text text-anchor="middle" y="5">N'+(i+1)+'</text></g>').join('')+'</svg>':'<p>No supported relationships on this page. Individual events are available in the timeline.</p>';
+ function focus(row,node){
+  let relevant=e=>node!==undefined?(e.source===node||e.target===node):e.ids.includes(row.id);
+  let matches=p.edges.filter(relevant);
+  let active=new Set(matches.flatMap(e=>e.ids));
+  $('detail').textContent=(node!==undefined?node:[row.id, row.detail,...row.rules].filter(Boolean).join('\n'))+'\n'+matches.length+' supporting observations';
+  document.querySelectorAll('#graph line').forEach((line,i)=>line.classList.toggle('on',relevant(shown[i])));
+  document.querySelectorAll('#graph g').forEach((g,i)=>g.classList.toggle('on',matches.some(e=>e.source===names[i]||e.target===names[i])));
+  Array.from($('timeline').children).forEach((b,i)=>b.classList.toggle('active',node!==undefined?active.has(p.rows[i].id):p.rows[i]===row));
+  $('links').replaceChildren();
+  matches.slice(0,100).forEach(e=>{
+    const b=document.createElement('button');
+    b.textContent=e.source+' → '+words(e.kind)+' → '+e.target;
+    b.onclick=()=>{$('detail').textContent=[e.origin,...(e.reason||[]),...e.ids].join('\n')};
+    $('links').append(b)
+  });
+ }
+ p.rows.forEach(row=>{const b=document.createElement('button');b.innerHTML='<time>'+esc(row.stamp)+'</time> · '+esc(row.host||row.source)+'<br><strong>'+esc(words(row.kind))+'</strong> '+esc(row.code||'')+' '+esc(row.detail.slice(0,88));b.onclick=()=>focus(row);$('timeline').append(b)});
+ $('timeline').scrollTop=0;
+ document.querySelectorAll('#graph g').forEach((g,i)=>{g.onclick=()=>focus(null,names[i]);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();g.onclick()}}});
+ if(p.rows.length)focus(p.rows.find(r=>shown.some(e=>e.ids.includes(r.id)))||p.rows[0]);
+ }catch(e){if(ticket===serial)$('graph').textContent='Could not read records. Refresh the page to retry.'}
+}
+$('incident').onchange=()=>{offset=0;loadPage()};$('prev').onclick=()=>{offset--;loadPage()};$('next').onclick=()=>{offset++;loadPage()};
+$('export').onclick=()=>{
+ let keys=['section','method','predicted','labeled','TP','FP','TN','FN','precision','recall','F1','accuracy','wall_ms','cpu_ms','rss'];
+ let csv=[keys.join(','),...exportRows.map(r=>keys.map(k=>(!r.labeled&&['TP','FP','TN','FN'].includes(k))?'':r[k]??'').join(','))].join('\n');
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='comparison-'+revision+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+};
+async function sync(){
+ try{
+  const v=await read('version');
+  if(v!==revision){
+   $('content').hidden=true;$('scope').textContent='';$('message').hidden=false;$('message').textContent='Analyzing selected evidence…';$('state').textContent='Updating…';
+   const result=await read('summary');
+   if(result.version===await read('version')){revision=result.version;render(result)}
+  }
+  $('state').textContent='● Following desktop selection';
+ }catch(e){revision='';$('state').textContent='Disconnected';$('content').hidden=true;$('scope').textContent='';$('message').hidden=false;$('message').textContent='Cannot read the current selection. Open this dashboard again from Evaluation if the app restarted.'}
+ setTimeout(sync,1500);
+}
+sync();
+</script></html>

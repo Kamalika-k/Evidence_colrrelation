@@ -1,0 +1,3 @@
+method,labeled,TP,FP,TN,FN,accuracy,precision,recall,F1
+Direct findings,37,1,0,29,7,0.81081,1.0,0.125,0.22222
+Finding-linked incident coverage,37,8,0,29,0,1.0,1.0,1.0,1.0

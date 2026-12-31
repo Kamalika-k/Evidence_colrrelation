@@ -1,0 +1,26 @@
+[
+  {
+    "file": "holdout-2022.jsonl",
+    "sha256": "704fffa10f215a4227c489f6168677dc2557b11e2de1a11b2ac92966107c1b70",
+    "TP": 0,
+    "FP": 0,
+    "TN": 1500,
+    "FN": 1500,
+    "precision": null,
+    "recall": 0.0,
+    "f1": 0.0,
+    "seconds": 0.8003186001442373
+  },
+  {
+    "file": "holdout-2023.jsonl",
+    "sha256": "bf63e361adf807faac8c4e7ede0f8416816163cd1a12795735a6c89ca41a2d31",
+    "TP": 0,
+    "FP": 0,
+    "TN": 1500,
+    "FN": 1500,
+    "precision": null,
+    "recall": 0.0,
+    "f1": 0.0,
+    "seconds": 0.5541333998553455
+  }
+]

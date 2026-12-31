@@ -1,0 +1,195 @@
+{
+  "utc": "2026-12-27T12:27:53.541393+00:00",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.13.5",
+  "networkx": "3.7",
+  "window_seconds": 300,
+  "results": [
+    {
+      "labeled": 2000,
+      "TP": 143,
+      "FP": 340,
+      "TN": 1517,
+      "FN": 0,
+      "accuracy": 0.83,
+      "confusion_matrix": [
+        [
+          1517,
+          340
+        ],
+        [
+          0,
+          143
+        ]
+      ],
+      "precision": 0.29607,
+      "recall": 1.0,
+      "F1": 0.45687,
+      "dataset": "BGL",
+      "method": "Rules",
+      "repetitions": 215,
+      "mean_ms": 4.654,
+      "cpu_ms": 4.5058,
+      "cpu_percent": 96.82,
+      "initial_rss_mib": 64.02,
+      "rss_mib": 64.04,
+      "peak_rss_mib": 64.04,
+      "sha256": "3fe74103c0b02a28514534e2a47257a3f770135ca61afd425bbd3b9d6a31fe26"
+    },
+    {
+      "labeled": 2000,
+      "TP": 143,
+      "FP": 356,
+      "TN": 1501,
+      "FN": 0,
+      "accuracy": 0.822,
+      "confusion_matrix": [
+        [
+          1501,
+          356
+        ],
+        [
+          0,
+          143
+        ]
+      ],
+      "precision": 0.28657,
+      "recall": 1.0,
+      "F1": 0.44548,
+      "dataset": "BGL",
+      "method": "Graph",
+      "repetitions": 87,
+      "mean_ms": 11.9053,
+      "cpu_ms": 11.8534,
+      "cpu_percent": 99.56,
+      "initial_rss_mib": 63.96,
+      "rss_mib": 66.09,
+      "peak_rss_mib": 66.09,
+      "sha256": "3fe74103c0b02a28514534e2a47257a3f770135ca61afd425bbd3b9d6a31fe26"
+    },
+    {
+      "labeled": 2000,
+      "TP": 143,
+      "FP": 340,
+      "TN": 1517,
+      "FN": 0,
+      "accuracy": 0.83,
+      "confusion_matrix": [
+        [
+          1517,
+          340
+        ],
+        [
+          0,
+          143
+        ]
+      ],
+      "precision": 0.29607,
+      "recall": 1.0,
+      "F1": 0.45687,
+      "dataset": "BGL",
+      "method": "Temporal graph",
+      "repetitions": 82,
+      "mean_ms": 12.196,
+      "cpu_ms": 12.0046,
+      "cpu_percent": 98.43,
+      "initial_rss_mib": 63.94,
+      "rss_mib": 65.91,
+      "peak_rss_mib": 65.91,
+      "sha256": "3fe74103c0b02a28514534e2a47257a3f770135ca61afd425bbd3b9d6a31fe26"
+    },
+    {
+      "labeled": 2000,
+      "TP": 0,
+      "FP": 45,
+      "TN": 1955,
+      "FN": 0,
+      "accuracy": 0.9775,
+      "confusion_matrix": [
+        [
+          1955,
+          45
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "precision": 0.0,
+      "recall": null,
+      "F1": 0.0,
+      "dataset": "Thunderbird",
+      "method": "Rules",
+      "repetitions": 153,
+      "mean_ms": 6.5566,
+      "cpu_ms": 6.3317,
+      "cpu_percent": 96.57,
+      "initial_rss_mib": 64.04,
+      "rss_mib": 64.04,
+      "peak_rss_mib": 64.04,
+      "sha256": "c62196d8a3449de765501bbf58c2093452e9d1add439053301d29fdad8a06809"
+    },
+    {
+      "labeled": 2000,
+      "TP": 0,
+      "FP": 51,
+      "TN": 1949,
+      "FN": 0,
+      "accuracy": 0.9745,
+      "confusion_matrix": [
+        [
+          1949,
+          51
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "precision": 0.0,
+      "recall": null,
+      "F1": 0.0,
+      "dataset": "Thunderbird",
+      "method": "Graph",
+      "repetitions": 86,
+      "mean_ms": 11.6669,
+      "cpu_ms": 11.6279,
+      "cpu_percent": 99.67,
+      "initial_rss_mib": 63.79,
+      "rss_mib": 65.15,
+      "peak_rss_mib": 65.15,
+      "sha256": "c62196d8a3449de765501bbf58c2093452e9d1add439053301d29fdad8a06809"
+    },
+    {
+      "labeled": 2000,
+      "TP": 0,
+      "FP": 51,
+      "TN": 1949,
+      "FN": 0,
+      "accuracy": 0.9745,
+      "confusion_matrix": [
+        [
+          1949,
+          51
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "precision": 0.0,
+      "recall": null,
+      "F1": 0.0,
+      "dataset": "Thunderbird",
+      "method": "Temporal graph",
+      "repetitions": 80,
+      "mean_ms": 12.5991,
+      "cpu_ms": 12.5,
+      "cpu_percent": 99.21,
+      "initial_rss_mib": 63.7,
+      "rss_mib": 65.05,
+      "peak_rss_mib": 65.05,
+      "sha256": "c62196d8a3449de765501bbf58c2093452e9d1add439053301d29fdad8a06809"
+    }
+  ]
+}

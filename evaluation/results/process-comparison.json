@@ -1,0 +1,54 @@
+{
+  "process-test-2022.jsonl": {
+    "baseline": {
+      "file": "process-test-2022.jsonl",
+      "sha256": "f6ebb4aa7761c5deb72e4a5af7812f9737cd7efeee0dd454a6c4d76dc72f5291",
+      "TP": 0,
+      "FP": 6,
+      "TN": 841,
+      "FN": 78,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "seconds": 0.2776587000116706
+    },
+    "extended": {
+      "file": "process-test-2022.jsonl",
+      "sha256": "f6ebb4aa7761c5deb72e4a5af7812f9737cd7efeee0dd454a6c4d76dc72f5291",
+      "TP": 0,
+      "FP": 6,
+      "TN": 841,
+      "FN": 78,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "seconds": 0.2613206000532955
+    }
+  },
+  "process-test-2023.jsonl": {
+    "baseline": {
+      "file": "process-test-2023.jsonl",
+      "sha256": "d8e0b21e454c0dce060e7add203b9b7e8dbfb0f59d18ec23b92352ed8de6c148",
+      "TP": 20,
+      "FP": 65,
+      "TN": 14164,
+      "FN": 5766,
+      "precision": 0.23529411764705882,
+      "recall": 0.0034566194262011752,
+      "f1": 0.00681314937830012,
+      "seconds": 5.20441640005447
+    },
+    "extended": {
+      "file": "process-test-2023.jsonl",
+      "sha256": "d8e0b21e454c0dce060e7add203b9b7e8dbfb0f59d18ec23b92352ed8de6c148",
+      "TP": 29,
+      "FP": 65,
+      "TN": 14164,
+      "FN": 5757,
+      "precision": 0.30851063829787234,
+      "recall": 0.005012098167991704,
+      "f1": 0.009863945578231292,
+      "seconds": 5.349209300009534
+    }
+  }
+}

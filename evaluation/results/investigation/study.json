@@ -1,0 +1,323 @@
+{
+  "scores": [
+    {
+      "method": "Direct findings",
+      "labeled": 37,
+      "TP": 1,
+      "FP": 0,
+      "TN": 29,
+      "FN": 7,
+      "accuracy": 0.81081,
+      "confusion_matrix": [
+        [
+          29,
+          0
+        ],
+        [
+          7,
+          1
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 0.125,
+      "F1": 0.22222
+    },
+    {
+      "method": "Finding-linked incident coverage",
+      "labeled": 37,
+      "TP": 8,
+      "FP": 0,
+      "TN": 29,
+      "FN": 0,
+      "accuracy": 1.0,
+      "confusion_matrix": [
+        [
+          29,
+          0
+        ],
+        [
+          0,
+          8
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "F1": 1.0
+    }
+  ],
+  "events": [
+    {
+      "id": 60,
+      "stamp": "2020-12-19T07:00:22.176",
+      "host": "WORKSTATION5",
+      "code": 4688,
+      "label": "Security shell invocation containing publisher task and destination",
+      "endpoint": ""
+    },
+    {
+      "id": 466,
+      "stamp": "2020-12-19T07:00:22.177",
+      "host": "WORKSTATION5",
+      "code": 1,
+      "label": "Sysmon shell invocation containing publisher task and destination",
+      "endpoint": ""
+    },
+    {
+      "id": 66,
+      "stamp": "2020-12-19T07:00:22.190",
+      "host": "WORKSTATION5",
+      "code": 4688,
+      "label": "Security task client invocation",
+      "endpoint": ""
+    },
+    {
+      "id": 480,
+      "stamp": "2020-12-19T07:00:22.191",
+      "host": "WORKSTATION5",
+      "code": 1,
+      "label": "Sysmon task client invocation",
+      "endpoint": ""
+    },
+    {
+      "id": 73,
+      "stamp": "2020-12-19T07:00:22.228",
+      "host": "WORKSTATION5",
+      "code": 5156,
+      "label": "Client filtering platform authorization for the task client",
+      "endpoint": "172.18.39.6:135"
+    },
+    {
+      "id": 75,
+      "stamp": "2020-12-19T07:00:22.233",
+      "host": "WORKSTATION5",
+      "code": 5156,
+      "label": "Client filtering platform authorization for the task client",
+      "endpoint": "172.18.39.6:49671"
+    },
+    {
+      "id": 603,
+      "stamp": "2020-12-19T07:00:22.263",
+      "host": "WORKSTATION6",
+      "code": 106,
+      "label": "Destination Task Scheduler registration",
+      "endpoint": ""
+    },
+    {
+      "id": 578,
+      "stamp": "2020-12-19T07:00:22.264",
+      "host": "WORKSTATION6",
+      "code": 4698,
+      "label": "Destination Security registration",
+      "endpoint": ""
+    }
+  ],
+  "edges": [
+    {
+      "ids": [
+        466,
+        480
+      ],
+      "kind": "SPAWNED",
+      "basis": [
+        "Parent process GUID matches the earlier process on the same host."
+      ]
+    },
+    {
+      "ids": [
+        480,
+        73
+      ],
+      "kind": "CONNECTED_TO",
+      "basis": [
+        "Same host and PID within five minutes with matching image basename. PID reuse remains possible."
+      ]
+    },
+    {
+      "ids": [
+        480,
+        75
+      ],
+      "kind": "CONNECTED_TO",
+      "basis": [
+        "Same host and PID within five minutes with matching image basename. PID reuse remains possible."
+      ]
+    },
+    {
+      "ids": [
+        480,
+        578
+      ],
+      "kind": "REQUESTED_TASK",
+      "basis": [
+        "Creation request matches the registered task path and destination within one minute. Execution is unconfirmed."
+      ]
+    },
+    {
+      "ids": [
+        60,
+        466
+      ],
+      "kind": "CORROBORATES",
+      "basis": [
+        "Security process creation and process telemetry agree on host, PID and image within two seconds."
+      ]
+    },
+    {
+      "ids": [
+        66,
+        480
+      ],
+      "kind": "CORROBORATES",
+      "basis": [
+        "Security process creation and process telemetry agree on host, PID and image within two seconds."
+      ]
+    },
+    {
+      "ids": [
+        66,
+        578
+      ],
+      "kind": "REQUESTED_TASK",
+      "basis": [
+        "Creation request matches the registered task path and destination within one minute. Execution is unconfirmed."
+      ]
+    },
+    {
+      "ids": [
+        603,
+        578
+      ],
+      "kind": "REGISTERED_TASK",
+      "basis": [
+        "Task Scheduler 106 and Security 4698 agree on host and task path within five seconds."
+      ]
+    }
+  ],
+  "group_size": 46,
+  "unlinked": [],
+  "total": 1041,
+  "groups": 12,
+  "relationships": [
+    {
+      "method": "Time only",
+      "labeled": 4050,
+      "TP": 391,
+      "FP": 1840,
+      "TN": 1819,
+      "FN": 0,
+      "accuracy": 0.54568,
+      "confusion_matrix": [
+        [
+          1819,
+          1840
+        ],
+        [
+          0,
+          391
+        ]
+      ],
+      "precision": 0.17526,
+      "recall": 1.0,
+      "F1": 0.29825,
+      "passes": 462,
+      "wall_ms": 2.5996,
+      "cpu_ms": 2.5703,
+      "cpu_pct": 98.87,
+      "start_mib": 76.89,
+      "rss_mib": 77.15,
+      "peak_mib": 80.05
+    },
+    {
+      "method": "Host and PID",
+      "labeled": 4050,
+      "TP": 391,
+      "FP": 0,
+      "TN": 3659,
+      "FN": 0,
+      "accuracy": 1.0,
+      "confusion_matrix": [
+        [
+          3659,
+          0
+        ],
+        [
+          0,
+          391
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "F1": 1.0,
+      "passes": 834,
+      "wall_ms": 1.4394,
+      "cpu_ms": 1.4051,
+      "cpu_pct": 97.62,
+      "start_mib": 76.51,
+      "rss_mib": 76.55,
+      "peak_mib": 79.5
+    },
+    {
+      "method": "Host PID and time",
+      "labeled": 4050,
+      "TP": 391,
+      "FP": 0,
+      "TN": 3659,
+      "FN": 0,
+      "accuracy": 1.0,
+      "confusion_matrix": [
+        [
+          3659,
+          0
+        ],
+        [
+          0,
+          391
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "F1": 1.0,
+      "passes": 447,
+      "wall_ms": 2.6882,
+      "cpu_ms": 2.6566,
+      "cpu_pct": 98.82,
+      "start_mib": 76.47,
+      "rss_mib": 76.52,
+      "peak_mib": 80.04
+    },
+    {
+      "method": "Framework without GUID",
+      "labeled": 4050,
+      "TP": 391,
+      "FP": 0,
+      "TN": 3659,
+      "FN": 0,
+      "accuracy": 1.0,
+      "confusion_matrix": [
+        [
+          3659,
+          0
+        ],
+        [
+          0,
+          391
+        ]
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "F1": 1.0,
+      "passes": 187,
+      "wall_ms": 6.4391,
+      "cpu_ms": 6.016,
+      "cpu_pct": 93.43,
+      "start_mib": 76.66,
+      "rss_mib": 76.7,
+      "peak_mib": 79.97
+    }
+  ],
+  "sha256": "b206c5200ccbe96eecf99d6f96c2362fa45035df2d3a6417f3ae11a1779473d8",
+  "utc": "2026-12-30T06:07:05.331776+00:00",
+  "python": "3.13.5",
+  "os": "Windows-11-10.0.26300-SP0",
+  "source": "https://securitydatasets.com/notebooks/atomic/windows/lateral_movement/SDWIN-201219070027.html"
+}

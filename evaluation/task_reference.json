@@ -1,0 +1,20 @@
+{
+  "source": "https://securitydatasets.com/notebooks/atomic/windows/lateral_movement/SDWIN-201219070027.html",
+  "sha256": "b206c5200ccbe96eecf99d6f96c2362fa45035df2d3a6417f3ae11a1779473d8",
+  "unit": "1-based nonempty JSON object ordinal",
+  "target": "WORKSTATION6",
+  "task": "\\Microsoft\\Windows\\SoftwareProtectionPlatform\\EventCacheManager",
+  "annotations": "Project review of the publisher's task scenario. Not publisher-issued event labels or a blind test.",
+  "positive": {
+    "60": "Security shell invocation containing publisher task and destination",
+    "466": "Sysmon shell invocation containing publisher task and destination",
+    "66": "Security task client invocation",
+    "480": "Sysmon task client invocation",
+    "73": "Client filtering platform authorization for the task client",
+    "75": "Client filtering platform authorization for the task client",
+    "603": "Destination Task Scheduler registration",
+    "578": "Destination Security registration"
+  },
+  "negative": [2,4,10,15,17,32,34,36,37,38,178,186,337,343,548,552,554,556,558,559,566,580,581,600,602,787,823,910,916],
+  "negative_scope": "Other process launches and unrelated filtering-platform applications, negative only for direct participation in the specified client request or registration. Exclude ambiguous server RPC records 572 and 573 and all other records."
+}

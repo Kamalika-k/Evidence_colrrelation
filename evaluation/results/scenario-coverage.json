@@ -1,0 +1,247 @@
+{
+  "scope": "Execution collection. Files with any direct citation. No event labels implied.",
+  "files": 34,
+  "events": 541,
+  "details": [
+    {
+      "file": "Exec_sysmon_meterpreter_reversetcp_msipackage.evtx",
+      "read": 8,
+      "normalized": 8,
+      "baseline": 0,
+      "extended": 0
+    },
+    {
+      "file": "Exec_via_cpl_Application_Experience_EventID_17_ControlPanelApplet.evtx",
+      "read": 4,
+      "normalized": 4,
+      "baseline": 0,
+      "extended": 0
+    },
+    {
+      "file": "Sysmon_Exec_CompiledHTML.evtx",
+      "read": 2,
+      "normalized": 2,
+      "baseline": 0,
+      "extended": 0
+    },
+    {
+      "file": "Sysmon_meterpreter_ReflectivePEInjection_to_notepad_.evtx",
+      "read": 13,
+      "normalized": 13,
+      "baseline": 0,
+      "extended": 0
+    },
+    {
+      "file": "evasion_execution_imageload_wuauclt_lolbas.evtx",
+      "read": 3,
+      "normalized": 3,
+      "baseline": 0,
+      "extended": 0
+    },
+    {
+      "file": "exec_driveby_cve-2018-15982_sysmon_1_10.evtx",
+      "read": 2,
+      "normalized": 2,
+      "baseline": 0,
+      "extended": 0
+    },
+    {
+      "file": "exec_msxsl_xsl_sysmon_1_7.evtx",
+      "read": 3,
+      "normalized": 3,
+      "baseline": 0,
+      "extended": 0
+    },
+    {
+      "file": "exec_persist_rundll32_mshta_scheduledtask_sysmon_1_3_11.evtx",
+      "read": 8,
+      "normalized": 8,
+      "baseline": 0,
+      "extended": 2
+    },
+    {
+      "file": "exec_sysmon_1_11_lolbin_rundll32_openurl_FileProtocolHandler.evtx",
+      "read": 11,
+      "normalized": 11,
+      "baseline": 0,
+      "extended": 0
+    },
+    {
+      "file": "exec_sysmon_1_11_lolbin_rundll32_shdocvw_openurl.evtx",
+      "read": 6,
+      "normalized": 6,
+      "baseline": 0,
+      "extended": 0
+    },
+    {
+      "file": "exec_sysmon_1_11_lolbin_rundll32_zipfldr_RouteTheCall.evtx",
+      "read": 2,
+      "normalized": 2,
+      "baseline": 0,
+      "extended": 0
+    },
+    {
+      "file": "exec_sysmon_1_7_jscript9_defense_evasion.evtx",
+      "read": 3,
+      "normalized": 3,
+      "baseline": 0,
+      "extended": 1
+    },
+    {
+      "file": "exec_sysmon_1_ftp.evtx",
+      "read": 4,
+      "normalized": 4,
+      "baseline": 0,
+      "extended": 0
+    },
+    {
+      "file": "exec_sysmon_1_lolbin_pcalua.evtx",
+      "read": 3,
+      "normalized": 3,
+      "baseline": 0,
+      "extended": 0
+    },
+    {
+      "file": "exec_sysmon_1_lolbin_renamed_regsvr32_scrobj.evtx",
+      "read": 2,
+      "normalized": 2,
+      "baseline": 0,
+      "extended": 0
+    },
+    {
+      "file": "exec_sysmon_1_lolbin_rundll32_advpack_RegisterOCX.evtx",
+      "read": 2,
+      "normalized": 2,
+      "baseline": 0,
+      "extended": 1
+    },
+    {
+      "file": "exec_sysmon_1_rundll32_pcwutl_LaunchApplication.evtx",
+      "read": 1,
+      "normalized": 1,
+      "baseline": 0,
+      "extended": 1
+    },
+    {
+      "file": "exec_sysmon_lobin_regsvr32_sct.evtx",
+      "read": 3,
+      "normalized": 3,
+      "baseline": 0,
+      "extended": 1
+    },
+    {
+      "file": "exec_wmic_xsl_internet_sysmon_3_1_11.evtx",
+      "read": 8,
+      "normalized": 8,
+      "baseline": 0,
+      "extended": 0
+    },
+    {
+      "file": "execution_evasion_visual_studio_prebuild_event.evtx",
+      "read": 29,
+      "normalized": 29,
+      "baseline": 0,
+      "extended": 0
+    },
+    {
+      "file": "revshell_cmd_svchost_sysmon_1.evtx",
+      "read": 4,
+      "normalized": 4,
+      "baseline": 0,
+      "extended": 0
+    },
+    {
+      "file": "rogue_msi_url_1040_1042.evtx",
+      "read": 351,
+      "normalized": 351,
+      "baseline": 0,
+      "extended": 0
+    },
+    {
+      "file": "susp_explorer_exec.evtx",
+      "read": 3,
+      "normalized": 3,
+      "baseline": 0,
+      "extended": 0
+    },
+    {
+      "file": "susp_explorer_exec_root_cmdline_@rimpq_@CyberRaiju.evtx",
+      "read": 10,
+      "normalized": 10,
+      "baseline": 0,
+      "extended": 0
+    },
+    {
+      "file": "sysmon_11_1_lolbas_downldr_desktopimgdownldr.evtx",
+      "read": 3,
+      "normalized": 3,
+      "baseline": 0,
+      "extended": 0
+    },
+    {
+      "file": "sysmon_1_11_rundll32_cpl_ostap.evtx",
+      "read": 5,
+      "normalized": 5,
+      "baseline": 0,
+      "extended": 2
+    },
+    {
+      "file": "sysmon_exec_from_vss_persistence.evtx",
+      "read": 17,
+      "normalized": 17,
+      "baseline": 0,
+      "extended": 0
+    },
+    {
+      "file": "sysmon_lolbas_rundll32_zipfldr_routethecall_shell.evtx",
+      "read": 2,
+      "normalized": 2,
+      "baseline": 0,
+      "extended": 0
+    },
+    {
+      "file": "sysmon_lolbin_bohops_vshadow_exec.evtx",
+      "read": 6,
+      "normalized": 6,
+      "baseline": 0,
+      "extended": 0
+    },
+    {
+      "file": "sysmon_mshta_sharpshooter_stageless_meterpreter.evtx",
+      "read": 3,
+      "normalized": 3,
+      "baseline": 0,
+      "extended": 0
+    },
+    {
+      "file": "sysmon_vbs_sharpshooter_stageless_meterpreter.evtx",
+      "read": 5,
+      "normalized": 5,
+      "baseline": 0,
+      "extended": 0
+    },
+    {
+      "file": "sysmon_zipexec.evtx",
+      "read": 8,
+      "normalized": 8,
+      "baseline": 0,
+      "extended": 0
+    },
+    {
+      "file": "temp_scheduled_task_4698_4699.evtx",
+      "read": 2,
+      "normalized": 2,
+      "baseline": 1,
+      "extended": 1
+    },
+    {
+      "file": "windows_bits_4_59_60_lolbas desktopimgdownldr.evtx",
+      "read": 5,
+      "normalized": 5,
+      "baseline": 0,
+      "extended": 0
+    }
+  ],
+  "baseline": 1,
+  "extended": 7
+}
